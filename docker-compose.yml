@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  backend:
+    build: .
+    container_name: doc_intelligence_backend
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - DEBUG=False
+      - ENVIRONMENT=production
+      - DATABASE_URL=sqlite:///./data/enterprise_doc.db
+      - DEFAULT_MODEL_BACKEND=mock
+      - FALLBACK_MODEL_BACKEND=mock
+    volumes:
+      - ./data:/app/data
+    command: uvicorn backend.app.main:app --host 0.0.0.0 --port 8000
+
+  frontend:
+    build: .
+    container_name: doc_intelligence_frontend
+    restart: unless-stopped
+    ports:
+      - "8501:8501"
+    environment:
+      - API_BASE_URL=http://backend:8000/api/v1
+    depends_on:
+      - backend
+    volumes:
+      - ./data:/app/data
+    command: streamlit run frontend/app.py --server.port 8501 --server.address 0.0.0.0

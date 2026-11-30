@@ -1,0 +1,289 @@
+{
+  "benchmarks": [
+    {
+      "benchmark_name": "Invoice Benchmark",
+      "filename": "sample_invoice.pdf",
+      "metrics": {
+        "precision": 0.6,
+        "recall": 1.0,
+        "f1_score": 0.75,
+        "exact_match_ratio": 0.6,
+        "evaluated_fields_count": 15,
+        "field_details": {
+          "vendor_address": {
+            "ground_truth": null,
+            "predicted": "Plot 45, Tech Park Phase 2, Pune, India",
+            "similarity": 0.0,
+            "exact_match": false
+          },
+          "invoice_date": {
+            "ground_truth": "2026-11-10",
+            "predicted": "2026-11-10",
+            "similarity": 1.0,
+            "exact_match": true
+          },
+          "invoice_number": {
+            "ground_truth": "INV-2026-8842",
+            "predicted": "INV-2026-8842",
+            "similarity": 1.0,
+            "exact_match": true
+          },
+          "total_amount": {
+            "ground_truth": 531000.0,
+            "predicted": 531000.0,
+            "similarity": 1.0,
+            "exact_match": true
+          },
+          "subtotal": {
+            "ground_truth": 450000.0,
+            "predicted": 450000.0,
+            "similarity": 1.0,
+            "exact_match": true
+          },
+          "customer_address": {
+            "ground_truth": null,
+            "predicted": "Tower B, Cyber City, Sector 24, Gurugram, India",
+            "similarity": 0.0,
+            "exact_match": false
+          },
+          "document_type": {
+            "ground_truth": null,
+            "predicted": "invoice",
+            "similarity": 0.0,
+            "exact_match": false
+          },
+          "due_date": {
+            "ground_truth": null,
+            "predicted": "2026-11-25",
+            "similarity": 0.0,
+            "exact_match": false
+          },
+          "gst_number": {
+            "ground_truth": "27AABCT9981K1Z2",
+            "predicted": "27AABCT9981K1Z2",
+            "similarity": 1.0,
+            "exact_match": true
+          },
+          "customer_name": {
+            "ground_truth": "Nexus Enterprise Solutions Corp",
+            "predicted": "Nexus Enterprise Solutions Corp",
+            "similarity": 1.0,
+            "exact_match": true
+          },
+          "vendor_name": {
+            "ground_truth": "Apex Global Technologies Pvt Ltd",
+            "predicted": "Apex Global Technologies Pvt Ltd",
+            "similarity": 1.0,
+            "exact_match": true
+          },
+          "currency": {
+            "ground_truth": "INR",
+            "predicted": "INR",
+            "similarity": 1.0,
+            "exact_match": true
+          },
+          "payment_terms": {
+            "ground_truth": null,
+            "predicted": "Net 15 Days",
+            "similarity": 0.0,
+            "exact_match": false
+          },
+          "discount": {
+            "ground_truth": null,
+            "predicted": 0.0,
+            "similarity": 0.0,
+            "exact_match": false
+          },
+          "tax_amount": {
+            "ground_truth": 81000.0,
+            "predicted": 81000.0,
+            "similarity": 1.0,
+            "exact_match": true
+          }
+        }
+      },
+      "latency_seconds": 0.057,
+      "confidence": 0.9776
+    },
+    {
+      "benchmark_name": "Contract Benchmark",
+      "filename": "sample_contract.pdf",
+      "metrics": {
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1_score": 0.6667,
+        "exact_match_ratio": 0.4545,
+        "evaluated_fields_count": 11,
+        "field_details": {
+          "renewal_date": {
+            "ground_truth": null,
+            "predicted": null,
+            "similarity": 1.0,
+            "exact_match": false
+          },
+          "contract_title": {
+            "ground_truth": "Master Services Agreement",
+            "predicted": "Master Services Agreement",
+            "similarity": 1.0,
+            "exact_match": true
+          },
+          "contract_value": {
+            "ground_truth": null,
+            "predicted": "USD 250,000.00",
+            "similarity": 0.0,
+            "exact_match": false
+          },
+          "expiration_date": {
+            "ground_truth": "2027-12-31",
+            "predicted": "2027-12-31",
+            "similarity": 1.0,
+            "exact_match": true
+          },
+          "document_type": {
+            "ground_truth": null,
+            "predicted": "contract",
+            "similarity": 0.0,
+            "exact_match": false
+          },
+          "termination_clause": {
+            "ground_truth": null,
+            "predicted": "60 days written notice upon uncured material breach",
+            "similarity": 0.0,
+            "exact_match": false
+          },
+          "effective_date": {
+            "ground_truth": "2026-01-01",
+            "predicted": "2026-01-01",
+            "similarity": 1.0,
+            "exact_match": true
+          },
+          "payment_terms": {
+            "ground_truth": null,
+            "predicted": "Net 30 days of invoice receipt",
+            "similarity": 0.0,
+            "exact_match": false
+          },
+          "confidentiality_clause": {
+            "ground_truth": null,
+            "predicted": "Standard of reasonable care protecting sensitive information",
+            "similarity": 0.0,
+            "exact_match": false
+          },
+          "governing_law": {
+            "ground_truth": "State of Delaware, USA",
+            "predicted": "State of Delaware, USA",
+            "similarity": 1.0,
+            "exact_match": true
+          },
+          "contract_id": {
+            "ground_truth": "AGR-2026-CT-091",
+            "predicted": "AGR-2026-CT-091",
+            "similarity": 1.0,
+            "exact_match": true
+          }
+        }
+      },
+      "latency_seconds": 0.0232,
+      "confidence": 0.9667
+    },
+    {
+      "benchmark_name": "Form Benchmark",
+      "filename": "sample_form.pdf",
+      "metrics": {
+        "precision": 0.3333,
+        "recall": 1.0,
+        "f1_score": 0.5,
+        "exact_match_ratio": 0.3333,
+        "evaluated_fields_count": 12,
+        "field_details": {
+          "submission_date": {
+            "ground_truth": "2026-11-15",
+            "predicted": "2026-11-15",
+            "similarity": 1.0,
+            "exact_match": true
+          },
+          "identification_fields": {
+            "ground_truth": null,
+            "predicted": {
+              "PAN": "ABCPS1234K",
+              "GSTIN": "27ABCPS1234K1Z5"
+            },
+            "similarity": 0.0,
+            "exact_match": false
+          },
+          "applicant_name": {
+            "ground_truth": "Rajesh Kumar Sharma",
+            "predicted": "Rajesh Kumar Sharma",
+            "similarity": 1.0,
+            "exact_match": true
+          },
+          "document_type": {
+            "ground_truth": null,
+            "predicted": "form",
+            "similarity": 0.0,
+            "exact_match": false
+          },
+          "address": {
+            "ground_truth": null,
+            "predicted": "12 Industrial Area, Sector 5, Navi Mumbai - 400705",
+            "similarity": 0.0,
+            "exact_match": false
+          },
+          "signature_present": {
+            "ground_truth": null,
+            "predicted": true,
+            "similarity": 0.0,
+            "exact_match": false
+          },
+          "email_address": {
+            "ground_truth": null,
+            "predicted": "contact@sharmalogistics.in",
+            "similarity": 0.0,
+            "exact_match": false
+          },
+          "application_id": {
+            "ground_truth": "APP-FORM-2026-441",
+            "predicted": "APP-FORM-2026-441",
+            "similarity": 1.0,
+            "exact_match": true
+          },
+          "form_type": {
+            "ground_truth": "Vendor Registration Form",
+            "predicted": "Vendor Registration Form",
+            "similarity": 1.0,
+            "exact_match": true
+          },
+          "signed_by": {
+            "ground_truth": null,
+            "predicted": "Rajesh Sharma",
+            "similarity": 0.0,
+            "exact_match": false
+          },
+          "checkbox_selections": {
+            "ground_truth": null,
+            "predicted": {
+              "Private Limited": true,
+              "Partnership": false,
+              "Proprietorship": false
+            },
+            "similarity": 0.0,
+            "exact_match": false
+          },
+          "contact_number": {
+            "ground_truth": null,
+            "predicted": "+91-9820011223",
+            "similarity": 0.0,
+            "exact_match": false
+          }
+        }
+      },
+      "latency_seconds": 0.0226,
+      "confidence": 0.97
+    }
+  ],
+  "summary": {
+    "macro_average_f1": 0.6389,
+    "macro_exact_match": 0.4626,
+    "total_benchmarks_evaluated": 3
+  }
+}
