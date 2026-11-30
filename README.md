@@ -1,9 +1,9 @@
 # Enterprise Document Intelligence Platform
 
+[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://enterprise-document-intelligence-p7dr9hhn8qduzjd4wccgnt.streamlit.app/)
 [![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg)](https://www.python.org/downloads/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.115+-009688.svg)](https://fastapi.tiangolo.com)
 [![Streamlit](https://img.shields.io/badge/Streamlit-1.40+-FF4B4B.svg)](https://streamlit.io)
-[![PyTorch](https://img.shields.io/badge/PyTorch-2.0+-EE4C2C.svg)](https://pytorch.org)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 An enterprise-grade, multimodal Intelligent Document Processing (IDP) platform designed to extract, validate, route, and export structured data from business documents—including **Tax Invoices**, **Master Legal Contracts**, and **Business Application Forms**.
@@ -14,7 +14,7 @@ An enterprise-grade, multimodal Intelligent Document Processing (IDP) platform d
 
 | Resource | Link | Description |
 |---|---|---|
-| **🌐 Live Application** | **[Launch Live Web App](https://enterprise-document-intelligence.streamlit.app)** | Live Streamlit Cloud interactive deployment |
+| **🌐 Live Application** | **[Launch Live Web App](https://enterprise-document-intelligence-p7dr9hhn8qduzjd4wccgnt.streamlit.app/)** | Live Streamlit Cloud interactive deployment |
 | **🎥 Video Demo** | **[Watch Demo Walkthrough](https://youtu.be/demo-video-link)** | 3-minute complete feature overview & walkthrough |
 | **📚 API Documentation** | **[Interactive Swagger UI](http://127.0.0.1:8000/docs)** | Interactive REST API explorer with OpenAPI specifications |
 | **📄 System Design** | **[System Design Document](docs/SDD.md)** | Full architectural diagrams, database schema & security specs |
