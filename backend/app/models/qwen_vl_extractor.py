@@ -1,6 +1,11 @@
 from pathlib import Path
 from typing import List
-import torch
+try:
+    import torch
+    HAS_TORCH = True
+except ImportError:
+    torch = None
+    HAS_TORCH = False
 
 from backend.app.models.base_extractor import (
     BaseDocumentExtractor,
@@ -22,11 +27,11 @@ class QwenVLExtractor(BaseDocumentExtractor):
         self._fallback_extractor = MockDocumentExtractor()
         self._is_loaded = False
 
-        if torch.cuda.is_available():
+        if HAS_TORCH and torch and torch.cuda.is_available():
             logger.info(f"CUDA detected. Preparing Qwen2.5-VL loader for {model_name}...")
             # Note: actual loading deferred until explicitly requested or configured
         else:
-            logger.info("CUDA not available; QwenVLExtractor operating with high-fidelity Mock fallback.")
+            logger.info("CUDA / PyTorch not available; QwenVLExtractor operating with high-fidelity Mock fallback.")
 
     def extract(
         self,
