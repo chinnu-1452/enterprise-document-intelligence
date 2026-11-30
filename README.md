@@ -10,6 +10,18 @@ An enterprise-grade, multimodal Intelligent Document Processing (IDP) platform d
 
 ---
 
+## 🔗 Quick Links & Live Demonstrations
+
+| Resource | Link | Description |
+|---|---|---|
+| **🌐 Live Application** | **[Launch Live Web App](https://enterprise-document-intelligence.streamlit.app)** | Live Streamlit Cloud interactive deployment |
+| **🎥 Video Demo** | **[Watch Demo Walkthrough](https://youtu.be/demo-video-link)** | 3-minute complete feature overview & walkthrough |
+| **📚 API Documentation** | **[Interactive Swagger UI](http://127.0.0.1:8000/docs)** | Interactive REST API explorer with OpenAPI specifications |
+| **📄 System Design** | **[System Design Document](docs/SDD.md)** | Full architectural diagrams, database schema & security specs |
+| **👤 User Guide** | **[Operator User Manual](docs/USER_GUIDE.md)** | Step-by-step user guide for upload, review, and export |
+
+---
+
 ## 🌟 Key Capabilities
 
 1. **Robust Ingestion & Image Preprocessing:**
