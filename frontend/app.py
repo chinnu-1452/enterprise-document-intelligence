@@ -7,7 +7,30 @@ if str(root_dir) not in sys.path:
     sys.path.insert(0, str(root_dir))
 
 import streamlit as st
+import threading
+import time
 from frontend.utils.api_client import APIClient
+
+
+@st.cache_resource
+def ensure_backend_active():
+    """Ensure FastAPI backend is running; starts embedded background server if offline."""
+    status = APIClient.check_health()
+    if status.get("status") != "healthy":
+        import uvicorn
+        from backend.app.main import app as fastapi_app
+
+        def _run_bg():
+            try:
+                uvicorn.run(fastapi_app, host="127.0.0.1", port=8000, log_level="warning")
+            except Exception:
+                pass
+
+        bg_thread = threading.Thread(target=_run_bg, daemon=True)
+        bg_thread.start()
+        time.sleep(2)
+        return APIClient.check_health()
+    return status
 
 st.set_page_config(
     page_title="Enterprise Document Intelligence",
@@ -49,7 +72,7 @@ with st.sidebar:
     st.title("Document AI")
     st.caption("Multimodal Enterprise Processing")
 
-    health = APIClient.check_health()
+    health = ensure_backend_active()
     if health.get("status") == "healthy":
         st.success("● Backend API: Online")
     else:

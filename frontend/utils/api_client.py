@@ -1,8 +1,33 @@
 import os
+import threading
+import time
 from typing import Any, Dict, List, Optional
 import requests
 
 API_BASE_URL = os.environ.get("API_BASE_URL", "http://127.0.0.1:8000/api/v1")
+_embedded_started = False
+
+
+def start_embedded_backend_if_needed():
+    """Start embedded background FastAPI server if running in single-process mode (e.g. Streamlit Cloud)."""
+    global _embedded_started
+    if not _embedded_started:
+        _embedded_started = True
+        try:
+            import uvicorn
+            from backend.app.main import app as fastapi_app
+
+            def _serve():
+                try:
+                    uvicorn.run(fastapi_app, host="127.0.0.1", port=8000, log_level="warning")
+                except Exception:
+                    pass
+
+            t = threading.Thread(target=_serve, daemon=True)
+            t.start()
+            time.sleep(2)
+        except Exception:
+            pass
 
 
 class APIClient:
@@ -16,7 +41,15 @@ class APIClient:
             if resp.status_code == 200:
                 return resp.json()
         except Exception:
-            pass
+            # If backend is offline and target is localhost, attempt embedded start
+            if "127.0.0.1" in API_BASE_URL or "localhost" in API_BASE_URL:
+                start_embedded_backend_if_needed()
+                try:
+                    resp = requests.get(f"{API_BASE_URL}/health", timeout=3)
+                    if resp.status_code == 200:
+                        return resp.json()
+                except Exception:
+                    pass
         return {"status": "offline", "database_connected": False}
 
     @staticmethod
